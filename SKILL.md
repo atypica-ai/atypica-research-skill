@@ -38,7 +38,7 @@ scripts/mcp-call.sh atypica_study_create '{"content":"Why do young people buy su
 scripts/mcp-call.sh atypica_study_get_messages '{"userChatToken":"<token>","tail":5}' -o structured
 ```
 
-The research is the same on every client; the account's credits pay for it.
+The research is the same on every client; the account's Token Credits pay for it.
 
 ## The loop
 
@@ -55,7 +55,7 @@ One question is one study.
 | `text_message`   | Relay what the agent said; send the user's reply with `atypica_study_send_text_message`             |
 | `stalled`        | Send `"Please continue the research"` as a text message                                             |
 
-Write results carry a `status`: `running` (the agent started), `saved_no_ai` (out of credits: tell the user), `saved_while_running` (saved, but another write started the agent first: do not write it again; once `next` leaves `running`, send a short message to continue), `ai_failed` (write again). A write while the agent runs is rejected; wait for `next` to leave `running`.
+Write results carry a `status`: `running` (the agent started), `saved_no_ai` (out of Token Credits: tell the user), `saved_while_running` (saved, but another write started the agent first: do not write it again; once `next` leaves `running`, send a short message to continue), `ai_failed` (write again). A write while the agent runs is rejected; wait for `next` to leave `running`.
 
 ## Telling the user what is happening
 

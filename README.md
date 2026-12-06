@@ -8,7 +8,7 @@ User research with atypica.ai through MCP: AI-simulated consumers are interviewe
 - An API key: https://atypica.ai/account/api-keys (format `atypica_xxx`)
 - An MCP client, or bash with curl and jq
 
-Research uses the account's credits; see https://atypica.ai/account/tokens.
+Research uses the account's Token Credits; see https://atypica.ai/account/token-credits.
 
 ## Installation
 

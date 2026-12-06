@@ -4,7 +4,7 @@ Every tool of the MCP server at `https://atypica.ai/mcp/study`, with its input a
 
 ## Conventions
 
-**Transport and sign-in.** Streamable HTTP, JSON-RPC 2.0, at `https://atypica.ai/mcp/study`. Send `Authorization: Bearer atypica_…`, an API key from https://atypica.ai/account/api-keys. It acts as the account the user signed in as (a personal account or a team member) and spends that account's credits. A missing or invalid key is HTTP 401.
+**Transport and sign-in.** Streamable HTTP, JSON-RPC 2.0, at `https://atypica.ai/mcp/study`. Send `Authorization: Bearer atypica_…`, an API key from https://atypica.ai/account/api-keys. It acts as the account the user signed in as (a personal account or a team member) and spends that account's Token Credits. A missing or invalid key is HTTP 401.
 
 **Results.** Every tool returns `content` (one text block, for clients that read only text) and, on success, `structuredContent` (the JSON below). Both are made from the tool's declared `outputSchema`, which `tools/list` returns; no field outside it is sent. A failure is a normal result with `isError: true` and one sentence in the text, not a JSON-RPC error:
 
@@ -77,7 +77,7 @@ What `atypica_study_create`, `atypica_study_send_text_message` and `atypica_stud
 | Case                                             | `isError` | `structuredContent`                                                                                                                                                                |
 | ------------------------------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Saved, the agent is running                      | no        | `{ messageId, status: "running", attachmentCount? }`                                                                                                                               |
-| Saved, the account has no credits                | no        | `{ messageId, status: "saved_no_ai", reason: "quota_exceeded", attachmentCount? }`                                                                                                 |
+| Saved, the account has no Token Credits          | no        | `{ messageId, status: "saved_no_ai", reason: "quota_exceeded", attachmentCount? }`                                                                                                 |
 | Saved, the agent did not start                   | no        | `{ messageId, status: "ai_failed", attachmentCount? }`; write again to retry                                                                                                       |
 | Saved, but another write started the agent first | no        | `{ messageId, status: "saved_while_running", attachmentCount? }`; do not write it again: that run does not read it; once `next` leaves `running`, send a short message to continue |
 | The agent was already running                    | yes       | none; nothing was saved                                                                                                                                                            |
