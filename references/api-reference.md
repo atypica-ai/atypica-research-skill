@@ -449,6 +449,15 @@ Output:
   prompt: string                 // the persona's profile: who it is and how it speaks
   tags: string[]
   locale: string | null
+  // attributes set when the persona was built; each is present only if it was set
+  role?: "consumer" | "buyer" | "expert"
+  quote?: string                 // a first-person line in the persona's voice
+  ageRange?: string
+  location?: string
+  industry?: string
+  title?: string
+  organization?: string
+  experience?: string
   createdAt: string
   updatedAt: string
 }
