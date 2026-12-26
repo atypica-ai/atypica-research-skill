@@ -467,7 +467,7 @@ Output:
 
 ### atypica_import_files
 
-Copy user-provided files into the signed-in account before creating a study or sending a message. Clients with native file support supply the file objects. Currently supported sources are HTTPS links from `*.oaiusercontent.com` and `files.openai.com`. Redirects are rejected. Up to 15 files per call, 3 MB each. The study checks its own limits when attaching files.
+Copy user-provided files into the signed-in account before creating a study or sending a message. Clients with native file support supply the file objects. Only HTTPS links whose hostname exactly matches an entry on the server’s file import allowlist are accepted. For other sources, use `atypica_get_upload_credentials` and HTTP PUT. Redirects are rejected. Up to 15 files per call, 3 MB each. The study checks its own limits when attaching files.
 
 Input:
 
