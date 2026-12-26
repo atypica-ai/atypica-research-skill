@@ -39,6 +39,8 @@ atypica_study_create ──► agent runs
 
 ### atypica_study_create
 
+Creation and follow-up both take `attachments`. If the client supplies temporary file links, call [atypica_import_files](#atypica_import_files) first and pass its returned attachments unchanged. For local files, use [atypica_get_upload_credentials](#atypica_get_upload_credentials) and HTTP PUT. Never send local paths. If a required attachment is missing, ask the user before proceeding.
+
 Starts a study with the user's question as its first message. The research agent starts at once.
 
 Input:
@@ -51,7 +53,7 @@ Input:
 }
 
 type Attachment = {
-  objectUrl: string              // from atypica_get_upload_credentials, after the PUT
+  objectUrl: string              // from import or a completed PUT
   name: string
   mimeType: string
   size: number                   // bytes
@@ -462,6 +464,31 @@ Output:
   updatedAt: string
 }
 ```
+
+### atypica_import_files
+
+Copy user-provided files into the signed-in account before creating a study or sending a message. Clients with native file support supply the file objects. Currently supported sources are HTTPS links from `*.oaiusercontent.com` and `files.openai.com`. Redirects are rejected. Up to 15 files per call, 3 MB each. The study checks its own limits when attaching files.
+
+Input:
+
+```ts
+{
+  files: {
+    download_url: string
+    file_id: string
+    file_name?: string
+    mime_type?: string
+  }[]
+}
+```
+
+Output, in input order:
+
+```ts
+{ attachments: Attachment[] }
+```
+
+Pass this array unchanged as `attachments` to either study tool. Both import and direct upload use the same fields. Only files in the signed-in account's storage are accepted. The study records the attachment when it saves the message. Importing alone does not start a study.
 
 ### atypica_get_upload_credentials
 

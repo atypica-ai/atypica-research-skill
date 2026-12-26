@@ -86,6 +86,7 @@ Available Tools:
   atypica_study_list               - List earlier studies
   atypica_study_get_report       - Get research report
   atypica_study_get_podcast      - Get podcast content
+  atypica_import_files - Import temporary file links for a study
   atypica_get_upload_credentials - Get presigned upload URL
   atypica_panel_search           - Search persona panels
   atypica_persona_search         - Search AI personas

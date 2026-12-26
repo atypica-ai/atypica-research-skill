@@ -44,7 +44,7 @@ scripts/mcp-call.sh atypica_study_create '{"content":"Your research question"}'
 - **Studies**: `atypica_study_create`, `atypica_study_send_text_message`, `atypica_study_submit_tool_result`, `atypica_study_get_messages`, `atypica_study_get_step`, `atypica_study_list`
 - **Artifacts**: `atypica_study_get_report`, `atypica_study_get_podcast`
 - **Panels and personas**: `atypica_panel_search`, `atypica_persona_search`, `atypica_persona_get`
-- **Files**: `atypica_get_upload_credentials`
+- **Files**: `atypica_import_files`, `atypica_get_upload_credentials`
 
 ## Links
 
