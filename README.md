@@ -1,3 +1,5 @@
+> **Deprecated.** Install the [unified Atypica Skill](https://github.com/atypica-ai/atypica-skill) and connect to Atypica MCP at `https://atypica.ai/mcp` for AI persona research, human interviews and desk research. This repository is archived. The original instructions below are retained for existing installations.
+
 # atypica Research Skill
 
 User research with atypica.ai through MCP: AI-simulated consumers are interviewed and discuss your question, and a report comes out with traceable sources.

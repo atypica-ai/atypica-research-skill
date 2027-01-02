@@ -2,6 +2,8 @@
 name: atypica-research
 description: Run user research with atypica.ai through its MCP server. Use when the user wants to understand consumers, test a product or concept, or analyze a market. AI-simulated consumers are interviewed and discuss the question, and a report comes out. Covers starting a study, answering the agent's questions and plan, telling the user what the study is doing while it runs, reading interviews and discussions, and fetching the report or podcast.
 ---
+> **Deprecated.** Install the [unified Atypica Skill](https://github.com/atypica-ai/atypica-skill) and connect to Atypica MCP at `https://atypica.ai/mcp` for AI persona research, human interviews and desk research. This repository is archived. The original instructions below are retained for existing installations.
+
 
 # atypica Research
 
